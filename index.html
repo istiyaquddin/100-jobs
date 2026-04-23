@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Careers Nobody Told You About</title>
+
+<style>
+:root {
+  --bg: #080c14;
+  --bg2: #0d1220;
+  --bg3: #111827;
+  --surface: #151c2c;
+  --surface2: #1a2235;
+  --border: rgba(255,255,255,0.07);
+  --text: #f0f4ff;
+  --muted: #7a8aaa;
+  --accent: #4f8aff;
+
+  --makers: #f97316;
+  --connectors: #a855f7;
+  --explorers: #22c55e;
+  --screen: #06b6d4;
+  --thinkers: #eab308;
+  --performers: #ec4899;
+  --healers: #10b981;
+  --builders: #f43f5e;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5 { font-family: Georgia, 'Times New Roman', serif; line-height: 1.15; }
+
+a { color: inherit; text-decoration: none; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: #2a3450; border-radius: 3px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem; height: 64px;
+  background: rgba(8,12,20,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo { font-family: Georgia, 'Times New Roman', serif; font-weight: 800; font-size: 1.1rem; letter-spacing: -0.5px; }
+.nav-logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 2rem; align-items: center; }
+.nav-links a { font-size: 0.85rem; color: var(--muted); transition: color 0.2s; }
+.nav-links a:hover { color: var(--text); }
+.nav-cta {
+  padding: 0.45rem 1.1rem; border-radius: 6px;
+  background: var(--accent); color: #fff !important; font-size: 0.82rem !important;
+  font-weight: 500; transition: opacity 0.2s !important;
+}
+.nav-cta:hover { opacity: 0.85; }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+.hamburger span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  padding: 100px 1.5rem 60px;
+  position: relative; overflow: hidden;
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(79,138,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79,138,255,0.04) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+.hero-glow {
+  position: absolute; width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(79,138,255,0.12) 0%, transparent 70%);
+  top: 50%; left: 50%; transform: translate(-50%, -60%);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.35rem 1rem; border-radius: 50px;
+  background: rgba(79,138,255,0.1); border: 1px solid rgba(79,138,255,0.25);
+  font-size: 0.78rem; color: #93b4ff; margin-bottom: 1.5rem;
+  animation: fadeUp 0.6s ease both;
+}
+.hero-badge::before { content: '✦'; font-size: 0.65rem; }
+.hero-title {
+  font-size: clamp(2.4rem, 7vw, 5.5rem); font-weight: 800;
+  letter-spacing: -2px; line-height: 1.05;
+  background: linear-gradient(135deg, #fff 30%, #7aa6ff 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+  animation: fadeUp 0.7s 0.1s ease both;
+}
+.hero-sub {
+  font-size: clamp(1rem, 2.5vw, 1.2rem); color: var(--muted);
+  max-width: 600px; margin: 0 auto 2rem;
+  animation: fadeUp 0.7s 0.2s ease both;
+}
+.hero-actions {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  animation: fadeUp 0.7s 0.3s ease both;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.75rem 1.6rem; border-radius: 8px; font-size: 0.9rem;
+  font-weight: 500; cursor: pointer; border: none; transition: all 0.2s;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: #6b9dff; transform: translateY(-1px); }
+.btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+.btn-ghost:hover { background: var(--surface); transform: translateY(-1px); }
+.hero-stats {
+  display: flex; gap: 3rem; margin-top: 4rem; justify-content: center;
+  animation: fadeUp 0.7s 0.4s ease both;
+}
+.stat-item { text-align: center; }
+.stat-num { font-family: Georgia, 'Times New Roman', serif; font-size: 2rem; font-weight: 800; color: var(--text); }
+.stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+
+/* ── SECTION SHARED ── */
+.section { padding: 5rem 1.5rem; }
+.container { max-width: 1200px; margin: 0 auto; }
+.section-label {
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem;
+}
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800;
+  letter-spacing: -0.5px; margin-bottom: 1rem;
+}
+.section-desc { color: var(--muted); max-width: 560px; font-size: 0.95rem; }
+
+/* ── SEARCH & FILTERS ── */
+#browse { background: var(--bg2); }
+.search-bar {
+  position: relative; margin-bottom: 1.5rem;
+}
+.search-bar input {
+  width: 100%; padding: 0.85rem 1rem 0.85rem 3rem;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--text); font-size: 0.95rem;
+  font-family: Georgia, 'Times New Roman', serif; outline: none;
+  transition: border-color 0.2s;
+}
+.search-bar input:focus { border-color: var(--accent); }
+.search-bar input::placeholder { color: var(--muted); }
+.search-icon {
+  position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
+  color: var(--muted); font-size: 1rem;
+}
+.filter-row { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.filter-btn {
+  padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.8rem;
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--muted); cursor: pointer; transition: all 0.2s;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+.filter-btn:hover, .filter-btn.active {
+  color: var(--text); border-color: var(--accent);
+  background: rgba(79,138,255,0.1);
+}
+.filter-btn[data-cat="makers"].active { border-color: var(--makers); background: rgba(249,115,22,0.1); color: var(--makers); }
+.filter-btn[data-cat="connectors"].active { border-color: var(--connectors); background: rgba(168,85,247,0.1); color: var(--connectors); }
+.filter-btn[data-cat="explorers"].active { border-color: var(--explorers); background: rgba(34,197,94,0.1); color: var(--explorers); }
+.filter-btn[data-cat="screen"].active { border-color: var(--screen); background: rgba(6,182,212,0.1); color: var(--screen); }
+.filter-btn[data-cat="thinkers"].active { border-color: var(--thinkers); background: rgba(234,179,8,0.1); color: var(--thinkers); }
+.filter-btn[data-cat="performers"].active { border-color: var(--performers); background: rgba(236,72,153,0.1); color: var(--performers); }
+.filter-btn[data-cat="healers"].active { border-color: var(--healers); background: rgba(16,185,129,0.1); color: var(--healers); }
+.filter-btn[data-cat="builders"].active { border-color: var(--builders); background: rgba(244,63,94,0.1); color: var(--builders); }
+
+.results-count { font-size: 0.82rem; color: var(--muted); margin-bottom: 1.5rem; }
+
+/* ── CAREER CARDS ── */
+.careers-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.2rem;
+}
+.career-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 1.4rem; cursor: pointer;
+  transition: all 0.25s; position: relative; overflow: hidden;
+}
+.career-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--cat-color, var(--accent));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.career-card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.15); background: var(--surface2); }
+.career-card:hover::before { transform: scaleX(1); }
+.card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.9rem; }
+.card-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; flex-shrink: 0;
+  background: rgba(255,255,255,0.05);
+}
+.card-badge {
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+}
+.card-title { font-family: Georgia, 'Times New Roman', serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
+.card-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.55; margin-bottom: 1rem; }
+.card-footer { display: flex; justify-content: space-between; align-items: center; }
+.card-cost {
+  font-size: 0.75rem; font-weight: 600;
+  padding: 0.2rem 0.65rem; border-radius: 4px;
+}
+.cost-free { background: rgba(16,185,129,0.12); color: #34d399; }
+.cost-low { background: rgba(234,179,8,0.12); color: #fbbf24; }
+.cost-medium { background: rgba(249,115,22,0.12); color: #fb923c; }
+.card-explore { font-size: 0.78rem; color: var(--muted); display: flex; align-items: center; gap: 0.3rem; }
+
+/* ── MODAL ── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; z-index: 200;
+  background: rgba(0,0,0,0.75); backdrop-filter: blur(8px);
+  align-items: center; justify-content: center; padding: 1rem;
+}
+.modal-overlay.open { display: flex; animation: fadeIn 0.2s ease; }
+.modal {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 18px; max-width: 580px; width: 100%;
+  max-height: 90vh; overflow-y: auto;
+  animation: slideUp 0.3s ease;
+}
+.modal-top {
+  padding: 2rem 2rem 0; position: relative;
+}
+.modal-close {
+  position: absolute; top: 1.2rem; right: 1.2rem;
+  width: 32px; height: 32px; border-radius: 8px;
+  background: var(--surface2); border: 1px solid var(--border);
+  color: var(--muted); cursor: pointer; font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.modal-close:hover { color: var(--text); background: var(--bg3); }
+.modal-icon {
+  width: 56px; height: 56px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.7rem; margin-bottom: 1rem;
+}
+.modal-badge {
+  display: inline-block; font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 0.22rem 0.7rem; border-radius: 4px; margin-bottom: 0.75rem;
+}
+.modal-title { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 0.75rem; }
+.modal-body { padding: 1.5rem 2rem 2rem; }
+.modal-section { margin-bottom: 1.5rem; }
+.modal-section-label {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem;
+}
+.modal-section p { font-size: 0.9rem; color: #c8d4f0; line-height: 1.65; }
+.modal-explore-box {
+  background: var(--bg3); border-radius: 10px; padding: 1rem 1.2rem;
+  border: 1px solid var(--border);
+}
+.modal-cost {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.85rem; font-weight: 600;
+}
+
+/* ── CATEGORIES OVERVIEW ── */
+#categories { background: var(--bg); }
+.cats-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem; margin-top: 2.5rem;
+}
+.cat-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 1.5rem; cursor: pointer;
+  transition: all 0.25s; position: relative; overflow: hidden;
+}
+.cat-card::after {
+  content: ''; position: absolute; inset: 0;
+  background: var(--cat-color); opacity: 0; transition: opacity 0.3s;
+}
+.cat-card:hover { transform: translateY(-3px); }
+.cat-card:hover::after { opacity: 0.04; }
+.cat-icon {
+  font-size: 1.8rem; margin-bottom: 0.9rem;
+  display: block;
+}
+.cat-name {
+  font-family: Georgia, 'Times New Roman', serif; font-size: 1.1rem; font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+.cat-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.5; margin-bottom: 0.8rem; }
+.cat-count {
+  font-size: 0.75rem; font-weight: 600;
+  padding: 0.2rem 0.65rem; border-radius: 4px;
+  display: inline-block;
+}
+
+/* ── CHALLENGE SECTION ── */
+#challenge { background: var(--bg2); }
+.challenge-inner {
+  background: linear-gradient(135deg, rgba(79,138,255,0.08) 0%, rgba(168,85,247,0.08) 100%);
+  border: 1px solid rgba(79,138,255,0.15); border-radius: 20px;
+  padding: 3rem; position: relative; overflow: hidden;
+}
+.challenge-inner::before {
+  content: '30'; position: absolute; right: -1rem; top: -2rem;
+  font-family: Georgia, 'Times New Roman', serif; font-size: 12rem; font-weight: 800;
+  color: rgba(79,138,255,0.04); line-height: 1; pointer-events: none;
+}
+.challenge-steps {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.2rem; margin-top: 2rem;
+}
+.challenge-step {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.3rem;
+}
+.step-num {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: var(--accent); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-family: Georgia, 'Times New Roman', serif; font-size: 0.9rem; font-weight: 700;
+  margin-bottom: 0.8rem;
+}
+.step-title { font-family: Georgia, 'Times New Roman', serif; font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem; }
+.step-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.55; }
+
+/* ── QUIZ ── */
+#quiz { background: var(--bg); }
+.quiz-box {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 18px; padding: 2.5rem; max-width: 700px;
+}
+.quiz-q { font-family: Georgia, 'Times New Roman', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 1.2rem; }
+.quiz-progress {
+  display: flex; gap: 0.4rem; margin-bottom: 1.5rem;
+}
+.quiz-dot {
+  height: 4px; border-radius: 2px; flex: 1;
+  background: var(--border); transition: background 0.3s;
+}
+.quiz-dot.done { background: var(--accent); }
+.quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.quiz-opt {
+  padding: 0.9rem 1rem; border-radius: 10px;
+  background: var(--bg3); border: 1px solid var(--border);
+  cursor: pointer; transition: all 0.2s; text-align: left;
+  font-family: Georgia, 'Times New Roman', serif; font-size: 0.88rem; color: var(--text);
+}
+.quiz-opt:hover { border-color: var(--accent); background: rgba(79,138,255,0.08); }
+.quiz-result { display: none; }
+.quiz-result.show { display: block; }
+.result-cats {
+  display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.2rem 0;
+}
+.result-cat {
+  padding: 0.5rem 1.1rem; border-radius: 8px; font-size: 0.85rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s;
+}
+.result-cat:hover { opacity: 0.85; }
+
+/* ── FAQ ── */
+#faq { background: var(--bg2); }
+.faq-list { max-width: 700px; margin-top: 2rem; }
+.faq-item { border-bottom: 1px solid var(--border); }
+.faq-q {
+  width: 100%; text-align: left; background: none; border: none;
+  color: var(--text); padding: 1.1rem 0; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: Georgia, 'Times New Roman', serif; font-size: 0.95rem; font-weight: 600;
+  transition: color 0.2s;
+}
+.faq-q:hover { color: var(--accent); }
+.faq-icon { transition: transform 0.3s; font-size: 0.8rem; color: var(--muted); }
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.faq-a { display: none; padding-bottom: 1.1rem; font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+.faq-item.open .faq-a { display: block; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--bg); border-top: 1px solid var(--border);
+  padding: 3rem 1.5rem 2rem; text-align: center;
+}
+.footer-logo { font-family: Georgia, 'Times New Roman', serif; font-weight: 800; font-size: 1.2rem; margin-bottom: 0.5rem; }
+.footer-tagline { font-size: 0.82rem; color: var(--muted); margin-bottom: 1.5rem; }
+.footer-note { font-size: 0.75rem; color: #3d4d6a; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── MOBILE ── */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .nav-links.open { display: flex; flex-direction: column; position: fixed; top: 64px; left: 0; right: 0; background: var(--bg); padding: 1.5rem; gap: 1rem; border-bottom: 1px solid var(--border); }
+  .hero-stats { gap: 1.5rem; }
+  .stat-num { font-size: 1.5rem; }
+  .challenge-inner { padding: 2rem 1.5rem; }
+  .quiz-options { grid-template-columns: 1fr; }
+  .modal-top, .modal-body { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .cats-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .careers-grid { grid-template-columns: 1fr; }
+  .cats-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Career<span>100</span></div>
+  <div class="nav-links" id="navLinks">
+    <a href="#browse">Browse</a>
+    <a href="#categories">Categories</a>
+    <a href="#challenge">30-Day Challenge</a>
+    <a href="#quiz">Find My Fit</a>
+    <a href="#faq">FAQ</a>
+    <a href="#browse" class="nav-cta">Explore Now</a>
+  </div>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-badge">Free Career Discovery Guide</div>
+  <h1 class="hero-title">Discover Careers<br>Beyond the Usual 7</h1>
+  <p class="hero-sub">100 paths most people never hear about — what they are, how to try them this week, and what it costs to start (most are free).</p>
+  <div class="hero-actions">
+    <button class="btn btn-primary" onclick="scrollTo('#browse')">🔍 Explore All Careers</button>
+    <button class="btn btn-ghost" onclick="scrollTo('#quiz')">✨ Find My Fit</button>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">100</div>
+      <div class="stat-label">Career Paths</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">8</div>
+      <div class="stat-label">Categories</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">80+</div>
+      <div class="stat-label">Free to Start</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">0</div>
+      <div class="stat-label">Excuses Allowed</div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES OVERVIEW -->
+<section id="categories" class="section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Browse by type</div>
+      <h2 class="section-title">8 Worlds of Work</h2>
+      <p class="section-desc">Not sure where you fit? Browse by how you naturally want to spend your time.</p>
+    </div>
+    <div class="cats-grid reveal" id="catsGrid"></div>
+  </div>
+</section>
+
+<!-- BROWSE / SEARCH -->
+<section id="browse" class="section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">All careers</div>
+      <h2 class="section-title">Find Your Path</h2>
+      <p class="section-desc" style="margin-bottom:2rem">Search by name, skill, or interest. Filter by category or cost.</p>
+    </div>
+    <div class="search-bar reveal">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Search careers, skills, interests..." oninput="filterCareers()">
+    </div>
+    <div class="filter-row reveal" id="filterRow"></div>
+    <div class="results-count" id="resultsCount"></div>
+    <div class="careers-grid" id="careersGrid"></div>
+  </div>
+</section>
+
+<!-- 30-DAY CHALLENGE -->
+<section id="challenge" class="section">
+  <div class="container">
+    <div class="challenge-inner reveal">
+      <div class="section-label">The challenge</div>
+      <h2 class="section-title">30-Day Explore Challenge</h2>
+      <p class="section-desc">Stop waiting for the "right time." This challenge forces action in 30 days.</p>
+      <div class="challenge-steps">
+        <div class="challenge-step">
+          <div class="step-num">1</div>
+          <div class="step-title">Skim & Notice</div>
+          <div class="step-desc">Spend 10 minutes going through all 100 careers. Highlight anything that sparks curiosity — don't overthink.</div>
+        </div>
+        <div class="challenge-step">
+          <div class="step-num">2</div>
+          <div class="step-title">Pick Your Top 5</div>
+          <div class="step-desc">For the next 30 days, spend 30 minutes each day exploring one career. Watch, follow, try a small project.</div>
+        </div>
+        <div class="challenge-step">
+          <div class="step-num">3</div>
+          <div class="step-title">Feel Something</div>
+          <div class="step-desc">After 30 days, 1–2 careers will have made you feel alive. That feeling is your starting point.</div>
+        </div>
+        <div class="challenge-step">
+          <div class="step-num">4</div>
+          <div class="step-title">Put in 20 Hours</div>
+          <div class="step-desc">The destination comes after you invest your first 20 focused hours. Just start — quality comes later.</div>
+        </div>
+      </div>
+      <div style="margin-top:2rem">
+        <button class="btn btn-primary" onclick="scrollTo('#browse')">Start the Challenge Now →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="section">
+  <div class="container">
+    <div class="reveal" style="margin-bottom:2rem">
+      <div class="section-label">Career Match Quiz</div>
+      <h2 class="section-title">Find Your Fit</h2>
+      <p class="section-desc">Answer 5 quick questions. We'll point you to the categories that suit you best.</p>
+    </div>
+    <div class="quiz-box reveal" id="quizBox">
+      <div id="quizQuestions">
+        <div class="quiz-progress" id="quizProgress"></div>
+        <div class="quiz-q" id="quizQ"></div>
+        <div class="quiz-options" id="quizOpts"></div>
+      </div>
+      <div class="quiz-result" id="quizResult">
+        <h3 style="font-size:1.2rem;margin-bottom:0.5rem">Your Best-Fit Categories ✨</h3>
+        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem">Based on your answers, these categories match your natural style:</p>
+        <div class="result-cats" id="resultCats"></div>
+        <button class="btn btn-ghost" onclick="resetQuiz()" style="margin-top:1rem;font-size:0.82rem">Retake Quiz</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Questions</div>
+      <h2 class="section-title">FAQ</h2>
+    </div>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Career<span style="color:var(--accent)">100</span></div>
+  <div class="footer-tagline">100 careers most people never hear about.</div>
+  <div class="footer-note">Based on "100 Careers Nobody Told You About" by DR Academy · Free to share</div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-top">
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+      <div class="modal-icon" id="mIcon"></div>
+      <span class="modal-badge" id="mBadge"></span>
+      <h2 class="modal-title" id="mTitle"></h2>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <div class="modal-section-label">What you'll actually do</div>
+        <p id="mDesc"></p>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-label">Try it this week</div>
+        <div class="modal-explore-box">
+          <p id="mExplore" style="font-size:0.88rem;color:#c8d4f0;line-height:1.65"></p>
+        </div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-label">Cost to start exploring</div>
+        <div class="modal-cost" id="mCost"></div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:0.5rem" onclick="closeModalDirect()">Got it — let's explore!</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+const CATEGORIES = [
+  { id:'makers', name:'Makers', icon:'🔨', color:'#f97316', desc:'Build things with your hands. If you lose track of time creating something physical.', count:12 },
+  { id:'connectors', name:'Connectors', icon:'🤝', color:'#a855f7', desc:'Work with people. If conversations give you energy and you notice what others need.', count:13 },
+  { id:'explorers', name:'Explorers', icon:'🌿', color:'#22c55e', desc:'Work outdoors. If walls make you restless and you\'d rather be under open sky.', count:12 },
+  { id:'screen', name:'Screen Workers', icon:'💻', color:'#06b6d4', desc:'Create digitally. If your best ideas happen in front of a screen.', count:13 },
+  { id:'thinkers', name:'Thinkers', icon:'🧠', color:'#eab308', desc:'Solve and analyze. If you enjoy pulling things apart and "why" is your favorite word.', count:12 },
+  { id:'performers', name:'Performers', icon:'🎭', color:'#ec4899', desc:'Express and entertain. If you come alive with an audience, camera, or mic.', count:12 },
+  { id:'healers', name:'Healers', icon:'💚', color:'#10b981', desc:'Care for others. If other people\'s pain moves you to act.', count:12 },
+  { id:'builders', name:'Builders', icon:'🚀', color:'#f43f5e', desc:'Start and grow things. If you see problems as business opportunities.', count:14 },
+];
+
+const CAREERS = [
+  // MAKERS
+  {id:1,cat:'makers',icon:'🪵',name:'Woodworker / Furniture Maker',desc:'Design and build furniture, decor, or art from wood using hand tools and machines.',explore:'Watch woodworking videos on YouTube, then try carving a small piece of scrap wood with a Rs 200 chisel from the local market.',cost:'Rs 500',costType:'low'},
+  {id:2,cat:'makers',icon:'🏺',name:'Ceramic Artist / Potter',desc:'Make cups, pots, sculptures, or decorative pieces from clay using a wheel or hand-building.',explore:'Search "pottery classes near me" or buy air-dry clay (Rs 300) and make 3 small bowls.',cost:'Rs 300',costType:'low'},
+  {id:3,cat:'makers',icon:'👜',name:'Leather Craftsman',desc:'Design and make bags, wallets, belts, and accessories from leather.',explore:'Buy a small leather sheet (Rs 200), watch one tutorial, and make a simple cardholder.',cost:'Rs 200',costType:'low'},
+  {id:4,cat:'makers',icon:'💎',name:'Jewellery Designer',desc:'Create necklaces, rings, earrings, and bracelets using metals, beads, stones, or resin.',explore:'Buy a bead kit (Rs 150), watch tutorials, and make 5 bracelets this week.',cost:'Rs 150',costType:'low'},
+  {id:5,cat:'makers',icon:'🎨',name:'Tattoo Artist',desc:'Design and ink permanent or temporary tattoos on clients.',explore:'Practice drawing tattoo designs on paper every day for a week. Study different styles.',cost:'Free',costType:'free'},
+  {id:6,cat:'makers',icon:'✍️',name:'Calligrapher / Hand Letterer',desc:'Create beautiful hand-drawn text for invitations, logos, and art prints.',explore:'Print free calligraphy practice sheets online, use any pen to start. Post on Instagram.',cost:'Free',costType:'free'},
+  {id:7,cat:'makers',icon:'🕯️',name:'Soap / Candle Maker',desc:'Create handmade soaps, candles, and bath products to sell online or at markets.',explore:'Buy a basic candle-making kit (Rs 400) and make 5 candles. Gift or sell them this week.',cost:'Rs 400',costType:'low'},
+  {id:8,cat:'makers',icon:'🎂',name:'Baker / Pastry Chef',desc:'Bake cakes, pastries, bread, and desserts for customers or your own shop.',explore:'Bake one dessert from a YouTube recipe. Take photos. Post on Instagram with #homebaker.',cost:'Rs 300',costType:'low'},
+  {id:9,cat:'makers',icon:'🧵',name:'Tailor / Fashion Designer',desc:'Design and stitch custom clothing, from everyday wear to bridal outfits.',explore:'Redesign one old outfit by cutting, stitching, or adding details. Film the process.',cost:'Free',costType:'free'},
+  {id:10,cat:'makers',icon:'🔬',name:'Miniature Artist',desc:'Build tiny replicas of real objects, rooms, food, or worlds using clay, paper, and glue.',explore:'Watch miniature tutorials on YouTube, make one mini food item from clay or paper.',cost:'Rs 100',costType:'low'},
+  {id:11,cat:'makers',icon:'🚲',name:'Bicycle Mechanic',desc:'Repair, tune, and customize bicycles for daily commuters and cycling enthusiasts.',explore:'Watch repair tutorials and offer to fix a friend\'s bicycle chain or brakes for free.',cost:'Free',costType:'free'},
+  {id:12,cat:'makers',icon:'🎸',name:'Instrument Maker / Luthier',desc:'Build or repair musical instruments like guitars, sitars, flutes, and violins by hand.',explore:'Visit a local instrument repair shop. Ask if you can shadow for a day. Study wood types.',cost:'Free',costType:'free'},
+  // CONNECTORS
+  {id:13,cat:'connectors',icon:'💍',name:'Wedding Planner',desc:'Handle every detail of a wedding from venue, decor, and catering to guest coordination.',explore:'Help out at a local planner\'s next event. Volunteer to coordinate one wedding task for free.',cost:'Free',costType:'free'},
+  {id:14,cat:'connectors',icon:'🎉',name:'Birthday / Event Planner',desc:'Design and run themed birthday parties and corporate events end-to-end.',explore:'Plan one themed party for a friend or family member. Document the whole process.',cost:'Rs 500',costType:'low'},
+  {id:15,cat:'connectors',icon:'🧭',name:'Life Coach',desc:'Help people set goals, build habits, and navigate life transitions through 1-on-1 sessions.',explore:'Coach one friend through a goal for free using a simple framework from YouTube.',cost:'Free',costType:'free'},
+  {id:16,cat:'connectors',icon:'📊',name:'Corporate Trainer',desc:'Teach companies\' employees skills like communication, leadership, and productivity.',explore:'Create one 15-minute training module on any soft skill. Record it and share on LinkedIn.',cost:'Free',costType:'free'},
+  {id:17,cat:'connectors',icon:'❤️',name:'Matchmaker / Marriage Consultant',desc:'Help families or individuals find compatible life partners through personalized matching.',explore:'Interview 3 happily married couples. Write down what made their match work. Post insights.',cost:'Free',costType:'free'},
+  {id:18,cat:'connectors',icon:'🏠',name:'Real Estate Agent',desc:'Help people buy, sell, and rent properties by understanding local markets and negotiating.',explore:'Visit 5 properties listed on 99acres or MagicBricks. Compare prices and write a mini report.',cost:'Free',costType:'free'},
+  {id:19,cat:'connectors',icon:'👥',name:'HR Consultant',desc:'Help companies hire, manage, and retain employees by building systems and culture.',explore:'Study one company\'s job descriptions on LinkedIn. Write 3 improved versions and share.',cost:'Free',costType:'free'},
+  {id:20,cat:'connectors',icon:'✈️',name:'Travel Planner',desc:'Design custom travel itineraries for individuals, couples, and families.',explore:'Plan a detailed 3-day trip to a nearby city for under Rs 5,000. Include maps and budget.',cost:'Free',costType:'free'},
+  {id:21,cat:'connectors',icon:'🤲',name:'Fundraiser / Crowdfunding Expert',desc:'Help NGOs and startups raise money through events, online campaigns, and donor outreach.',explore:'Study 5 successful Ketto or Milaap campaigns. Write a breakdown of what made them work.',cost:'Free',costType:'free'},
+  {id:22,cat:'connectors',icon:'🌐',name:'Community Manager',desc:'Build and manage online communities for brands, creators, or causes on platforms.',explore:'Start a WhatsApp or Discord group around one topic you care about. Grow it to 50 members.',cost:'Free',costType:'free'},
+  {id:23,cat:'connectors',icon:'🌍',name:'Interpreter / Translator',desc:'Convert spoken or written content between languages for businesses, courts, or media.',explore:'Translate one article from English to Hindi or vice versa. Time yourself. Post the result.',cost:'Free',costType:'free'},
+  {id:24,cat:'connectors',icon:'⚖️',name:'Conflict Mediator',desc:'Help resolve disputes between people, families, or organizations without going to court.',explore:'Read about mediation frameworks. Practice mediating a mock disagreement with friends.',cost:'Free',costType:'free'},
+  {id:25,cat:'connectors',icon:'📣',name:'Public Relations (PR) Specialist',desc:'Manage how a brand or individual is perceived by the public through media and messaging.',explore:'Write one press release for an imaginary product launch. Study how real brands do it.',cost:'Free',costType:'free'},
+  // EXPLORERS
+  {id:26,cat:'explorers',icon:'🏔️',name:'Trekking / Adventure Guide',desc:'Lead groups through mountains, forests, and trails while ensuring safety and storytelling.',explore:'Join 3 treks as a volunteer with companies like Indiahikes or YHAI. Learn trail basics.',cost:'Free',costType:'free'},
+  {id:27,cat:'explorers',icon:'📷',name:'Wildlife Photographer',desc:'Capture animals, birds, and ecosystems in their natural habitats for media and research.',explore:'Spend a weekend at your nearest national park or bird sanctuary. Photograph with your phone.',cost:'Free',costType:'free'},
+  {id:28,cat:'explorers',icon:'🌱',name:'Organic Farmer',desc:'Grow chemical-free food using natural methods, selling directly to consumers or markets.',explore:'Start a balcony garden with 5 herbs or vegetables using kitchen scraps as compost.',cost:'Rs 200',costType:'low'},
+  {id:29,cat:'explorers',icon:'🤿',name:'Scuba Diving Instructor',desc:'Teach people to dive safely and explore underwater ecosystems.',explore:'Take a discovery dive at Goa or Pondicherry. Research PADI certification costs.',cost:'Rs 3,000',costType:'medium'},
+  {id:30,cat:'explorers',icon:'🏄',name:'Surfing Instructor',desc:'Teach surfing techniques and ocean safety at beaches.',explore:'Take a beginner surf lesson at Covelong or Varkala. Practice for a weekend.',cost:'Rs 1,500',costType:'medium'},
+  {id:31,cat:'explorers',icon:'🚁',name:'Drone Pilot',desc:'Fly drones for aerial photography, surveys, agriculture monitoring, and filmmaking.',explore:'Watch drone operation tutorials. Rent a basic drone for a day and practice in open space.',cost:'Rs 500',costType:'low'},
+  {id:32,cat:'explorers',icon:'🗺️',name:'Tour Guide',desc:'Lead tourists through cities, forts, temples, and cultural sites with stories and history.',explore:'Research your own city\'s history. Give one free walking tour to friends. Record feedback.',cost:'Free',costType:'free'},
+  {id:33,cat:'explorers',icon:'🌲',name:'Forest Officer / Conservationist',desc:'Protect forests, wildlife, and biodiversity through patrols, policy, and community work.',explore:'Volunteer with a local conservation NGO for one weekend. Learn about local ecosystems.',cost:'Free',costType:'free'},
+  {id:34,cat:'explorers',icon:'⛰️',name:'Mountaineering Instructor',desc:'Train people in rock climbing, high-altitude trekking, and survival skills.',explore:'Join a basic mountaineering course through NIM or ABVIMAS. Start with gym bouldering.',cost:'Rs 1,000',costType:'medium'},
+  {id:35,cat:'explorers',icon:'🪨',name:'Geo Scientist / Field Researcher',desc:'Study earth\'s physical structure through fieldwork, collecting samples, and mapping terrain.',explore:'Visit a local geological site. Collect 5 rock or soil samples and research what they are.',cost:'Free',costType:'free'},
+  {id:36,cat:'explorers',icon:'⛵',name:'Sailing / Yacht Captain',desc:'Navigate boats and yachts for tourism, cargo, or personal charters.',explore:'Take a day sailing course at a local sailing club. Learn basic knots and navigation.',cost:'Rs 1,000',costType:'medium'},
+  {id:37,cat:'explorers',icon:'🌿',name:'Urban Gardener / Landscaper',desc:'Design and maintain green spaces, rooftop gardens, and outdoor areas for homes and offices.',explore:'Redesign one corner of your home\'s outdoor space. Plant 3 things and maintain for a month.',cost:'Rs 300',costType:'low'},
+  // SCREEN WORKERS
+  {id:38,cat:'screen',icon:'🖥️',name:'UI/UX Designer',desc:'Design how apps and websites look and feel, making them beautiful and easy to use.',explore:'Redesign one screen of any app you use daily using Figma (free). Post it on Dribbble.',cost:'Free',costType:'free'},
+  {id:39,cat:'screen',icon:'🎬',name:'Video Editor',desc:'Cut, color, and assemble raw footage into finished videos for YouTube, ads, or films.',explore:'Edit a friend\'s wedding video or a travel vlog using CapCut (free). Post before/after.',cost:'Free',costType:'free'},
+  {id:40,cat:'screen',icon:'✨',name:'Motion Graphics Designer',desc:'Create animated logos, explainer videos, and visual effects for brands and content.',explore:'Make one animated text intro for a YouTube channel using Canva or After Effects trial.',cost:'Free',costType:'free'},
+  {id:41,cat:'screen',icon:'🎙️',name:'Podcast Producer',desc:'Record, edit, and distribute audio shows, managing everything from sound to storytelling.',explore:'Record a 10-minute podcast episode on your phone. Edit with Audacity (free). Upload.',cost:'Free',costType:'free'},
+  {id:42,cat:'screen',icon:'🎮',name:'Game Developer',desc:'Build video games from concept to release, coding gameplay mechanics and visual worlds.',explore:'Download Unity (free) and complete one beginner tutorial to build a simple 2D game.',cost:'Free',costType:'free'},
+  {id:43,cat:'screen',icon:'🎭',name:'3D Artist / Animator',desc:'Create three-dimensional characters, environments, and animations for films and games.',explore:'Download Blender (free). Complete the donut tutorial. Post your result on Instagram.',cost:'Free',costType:'free'},
+  {id:44,cat:'screen',icon:'💻',name:'Web Developer',desc:'Build websites and web applications using code, from landing pages to complex platforms.',explore:'Build a personal portfolio website using HTML, CSS. Host free on GitHub Pages.',cost:'Free',costType:'free'},
+  {id:45,cat:'screen',icon:'📈',name:'Data Analyst',desc:'Turn messy data into insights using spreadsheets, SQL, and visualization tools.',explore:'Download a free dataset from Kaggle.com. Create 3 charts in Google Sheets. Post findings.',cost:'Free',costType:'free'},
+  {id:46,cat:'screen',icon:'🔐',name:'Cybersecurity Analyst',desc:'Protect systems from hackers by finding vulnerabilities and building digital defenses.',explore:'Complete one free cybersecurity challenge on TryHackMe.com. Learn basic ethical hacking.',cost:'Free',costType:'free'},
+  {id:47,cat:'screen',icon:'🤖',name:'AI/ML Engineer',desc:'Build intelligent systems that learn from data and make predictions or decisions.',explore:'Start with free courses on fast.ai or Google\'s ML Crash Course. Build one simple model.',cost:'Free',costType:'free'},
+  {id:48,cat:'screen',icon:'📉',name:'Stock / Crypto Trader',desc:'Buy and sell financial instruments by analyzing markets, charts, and trends.',explore:'Open a practice account on TradingView. Paper-trade for 30 days. Track every decision.',cost:'Free',costType:'free'},
+  {id:49,cat:'screen',icon:'📱',name:'Social Media Manager',desc:'Create, schedule, and grow content for brands and creators across platforms.',explore:'Manage one friend\'s or local shop\'s Instagram for 2 weeks. Track growth. Show results.',cost:'Free',costType:'free'},
+  {id:50,cat:'screen',icon:'✉️',name:'Email Marketer / Copywriter',desc:'Write persuasive emails and marketing copy that drives clicks, signups, and sales.',explore:'Write 5 email subject lines for an imaginary product. A/B test them on friends.',cost:'Free',costType:'free'},
+  // THINKERS
+  {id:51,cat:'thinkers',icon:'🔭',name:'Forensic Scientist',desc:'Analyze crime scene evidence using science to help solve criminal cases.',explore:'Watch "Forensic Files" on YouTube, read one real case study. Write a breakdown of methods.',cost:'Free',costType:'free'},
+  {id:52,cat:'thinkers',icon:'📜',name:'Patent Analyst',desc:'Research inventions and check if they qualify for patent protection.',explore:'Browse 5 patents on Google Patents in any field. Write a summary of what each one protects.',cost:'Free',costType:'free'},
+  {id:53,cat:'thinkers',icon:'🧩',name:'Behavioural Economist',desc:'Study why people make irrational financial decisions and design better systems.',explore:'Read "Predictably Irrational" (free summary on YouTube). Note 3 biases you see in daily life.',cost:'Free',costType:'free'},
+  {id:54,cat:'thinkers',icon:'🏙️',name:'Urban Planner',desc:'Design how cities grow, from road layouts and zoning to green spaces and public transport.',explore:'Walk your neighbourhood for 1 hour. Map 5 problems (traffic, waste, flooding) and propose fixes.',cost:'Free',costType:'free'},
+  {id:55,cat:'thinkers',icon:'📋',name:'Policy Researcher',desc:'Analyze government policies, write reports, and recommend changes based on data.',explore:'Pick one govt scheme (PM Kisan, Ayushman Bharat). Research it. Write a 500-word analysis.',cost:'Free',costType:'free'},
+  {id:56,cat:'thinkers',icon:'🛡️',name:'Ethical Hacker',desc:'Test systems for security weaknesses by thinking like an attacker, then reporting fixes.',explore:'Complete 3 free CTF challenges on HackTheBox.com. Document your approach.',cost:'Free',costType:'free'},
+  {id:57,cat:'thinkers',icon:'💭',name:'Philosophy Consultant',desc:'Help organizations and individuals think through ethical dilemmas and big-picture questions.',explore:'Read one chapter of "Justice" by Michael Sandel. Write your opinion on the dilemma presented.',cost:'Free',costType:'free'},
+  {id:58,cat:'thinkers',icon:'📐',name:'Actuary',desc:'Use math and statistics to predict risk for insurance companies and financial firms.',explore:'Download an actuarial exam prep PDF. Solve 10 probability problems. Time yourself.',cost:'Free',costType:'free'},
+  {id:59,cat:'thinkers',icon:'🔬',name:'Science Communicator',desc:'Explain complex science to the public through writing, videos, or public talks.',explore:'Pick one scientific concept. Explain it in a 2-minute video using only everyday language.',cost:'Free',costType:'free'},
+  {id:60,cat:'thinkers',icon:'⛏️',name:'Archaeologist',desc:'Dig, study, and preserve ancient objects and sites to understand past civilizations.',explore:'Visit your nearest museum or ASI-protected site. Write a field-notes-style observation report.',cost:'Free',costType:'free'},
+  {id:61,cat:'thinkers',icon:'📦',name:'Operations Researcher',desc:'Use mathematical models to help organizations make better decisions about logistics.',explore:'Map out a delivery route problem for a local business. Optimize it using Google Maps.',cost:'Free',costType:'free'},
+  {id:62,cat:'thinkers',icon:'👁️',name:'UX Researcher',desc:'Study how people use products through interviews, surveys, and usability tests.',explore:'Interview 5 people about one app they use daily. Identify 3 pain points. Write a report.',cost:'Free',costType:'free'},
+  // PERFORMERS
+  {id:63,cat:'performers',icon:'🎤',name:'Voice-Over Artist',desc:'Record narration for ads, audiobooks, animations, and YouTube videos.',explore:'Record 3 demo scripts on your phone, create a Fiverr profile, and upload samples.',cost:'Free',costType:'free'},
+  {id:64,cat:'performers',icon:'🎭',name:'Stand-Up Comedian',desc:'Write and perform comedy sets at open mic nights and events.',explore:'Write 5 minutes of material about your daily life. Perform at one open mic this month.',cost:'Free',costType:'free'},
+  {id:65,cat:'performers',icon:'💃',name:'Dance Choreographer',desc:'Create dance routines for films, music videos, stage shows, and social media.',explore:'Choreograph one dance to a trending song. Film it and post on Instagram Reels.',cost:'Free',costType:'free'},
+  {id:66,cat:'performers',icon:'🎪',name:'Theatre Actor',desc:'Perform in plays, musicals, and stage shows in front of live audiences.',explore:'Audition for one local theatre group this month. Prepare a 2-minute monologue.',cost:'Free',costType:'free'},
+  {id:67,cat:'performers',icon:'🎵',name:'Music Producer',desc:'Create beats, compose music, and produce tracks for artists or content creators.',explore:'Download BandLab (free), make one beat, and share it with 3 people for feedback.',cost:'Free',costType:'free'},
+  {id:68,cat:'performers',icon:'🎙️',name:'Rapper / Lyricist',desc:'Write and perform rap verses or song lyrics that tell stories and express ideas.',explore:'Write one verse about your life. Record it on your phone. Share with friends.',cost:'Free',costType:'free'},
+  {id:69,cat:'performers',icon:'🎧',name:'DJ',desc:'Mix and play music at clubs, weddings, festivals, and private events.',explore:'Download a free DJ app. Mix 3 songs. Record a 10-minute set and post online.',cost:'Free',costType:'free'},
+  {id:70,cat:'performers',icon:'🎩',name:'Magician / Illusionist',desc:'Perform magic tricks and illusions at events, parties, and stage shows.',explore:'Learn 5 card tricks from YouTube. Perform for friends and family this week.',cost:'Free',costType:'free'},
+  {id:71,cat:'performers',icon:'🧸',name:'Puppeteer',desc:'Tell stories through puppets for children\'s shows, educational content, and performances.',explore:'Make one sock puppet. Create a 3-minute story. Perform for kids in your neighborhood.',cost:'Free',costType:'free'},
+  {id:72,cat:'performers',icon:'▶️',name:'YouTube Creator',desc:'Build an audience by creating consistent, valuable video content on YouTube.',explore:'Publish one YouTube video this week. Any topic, any quality. Just start.',cost:'Free',costType:'free'},
+  {id:73,cat:'performers',icon:'📻',name:'RJ / Radio Host',desc:'Host radio shows or podcasts with engaging conversations, stories, and music.',explore:'Record a 5-minute "radio show" on your phone. Talk about trending topics.',cost:'Free',costType:'free'},
+  {id:74,cat:'performers',icon:'🎙',name:'Emcee / Event Host',desc:'Host events, weddings, and corporate functions by keeping the audience engaged.',explore:'Host one family gathering or college event. Practice transitions and crowd interaction.',cost:'Free',costType:'free'},
+  // HEALERS
+  {id:75,cat:'healers',icon:'🎨',name:'Art Therapist',desc:'Use creative activities to help people deal with emotional trauma and mental health issues.',explore:'Watch art therapy explainers on YouTube, try one guided session with a friend.',cost:'Free',costType:'free'},
+  {id:76,cat:'healers',icon:'🎵',name:'Music Therapist',desc:'Use music to help people manage stress and improve mental and physical well-being.',explore:'Watch "Alive Inside" documentary, volunteer to play music at a senior center.',cost:'Free',costType:'free'},
+  {id:77,cat:'healers',icon:'🕊️',name:'Grief Counsellor',desc:'Help people process the death of a loved one through conversation and healing techniques.',explore:'Read one book on grief (like "It\'s OK That You\'re Not OK"). Write a reflection.',cost:'Free',costType:'free'},
+  {id:78,cat:'healers',icon:'🥗',name:'Nutritionist / Dietitian',desc:'Create personalized food plans to help people meet health goals based on their body and lifestyle.',explore:'Track your own diet for a week using HealthifyMe (free). Analyze what you learn.',cost:'Free',costType:'free'},
+  {id:79,cat:'healers',icon:'🧘',name:'Yoga Instructor',desc:'Teach yoga postures, breathing, and meditation to improve physical and mental health.',explore:'Complete a 30-day yoga challenge on YouTube. Document your daily practice.',cost:'Free',costType:'free'},
+  {id:80,cat:'healers',icon:'🏥',name:'Physiotherapist',desc:'Help people recover from injuries and manage physical pain through exercises and therapy.',explore:'Shadow a physiotherapist for a day. Learn 5 basic exercises for common injuries.',cost:'Free',costType:'free'},
+  {id:81,cat:'healers',icon:'♿',name:'Occupational Therapist',desc:'Help people with disabilities or injuries perform daily tasks and regain independence.',explore:'Volunteer at a disability support center for one weekend. Learn about assistive tools.',cost:'Free',costType:'free'},
+  {id:82,cat:'healers',icon:'🐾',name:'Animal Therapist / Vet Assistant',desc:'Help injured or sick animals recover and support veterinarians in clinics and shelters.',explore:'Volunteer at a local animal shelter for one weekend. Learn basic animal first aid.',cost:'Free',costType:'free'},
+  {id:83,cat:'healers',icon:'👶',name:'Midwife / Birth Companion',desc:'Support mothers during pregnancy, labor, and postpartum through guidance and care.',explore:'Interview a midwife or doula. Watch birth preparation classes on YouTube.',cost:'Free',costType:'free'},
+  {id:84,cat:'healers',icon:'💬',name:'Speech Therapist',desc:'Help children and adults overcome speech and language difficulties.',explore:'Watch speech therapy sessions on YouTube. Practice one technique with a child.',cost:'Free',costType:'free'},
+  {id:85,cat:'healers',icon:'🧠',name:'Mental Health First Aider',desc:'Provide initial support to people in emotional distress before professional help arrives.',explore:'Take the free Mental Health First Aid course online. Practice active listening.',cost:'Free',costType:'free'},
+  {id:86,cat:'healers',icon:'👴',name:'Elder Care Specialist',desc:'Provide companionship, medical support, and daily care to senior citizens.',explore:'Visit an old-age home for one day. Talk to 5 residents. Write what you learned.',cost:'Free',costType:'free'},
+  // BUILDERS
+  {id:87,cat:'builders',icon:'🍽️',name:'Cloud Kitchen Owner',desc:'Run a food delivery business from your home kitchen without a restaurant.',explore:'Register on Zomato or Swiggy as a home chef. Make 3 dishes. Get your first order.',cost:'Free',costType:'free'},
+  {id:88,cat:'builders',icon:'👕',name:'Print-on-Demand Seller',desc:'Sell custom t-shirts, mugs, posters without holding inventory, using platforms.',explore:'Create 10 designs on Canva (free), list on Blinkstore or Redbubble. Share the link.',cost:'Free',costType:'free'},
+  {id:89,cat:'builders',icon:'📦',name:'Dropshipper',desc:'Sell products online without holding stock. Supplier ships directly to customers.',explore:'Set up a free Shopify trial. List 5 products from CJ Dropshipping. Run one test ad.',cost:'Free',costType:'free'},
+  {id:90,cat:'builders',icon:'📱',name:'App Developer (No-Code)',desc:'Build mobile and web apps without coding using platforms like Glide, Bubble, and Adalo.',explore:'Build a simple app using Glide (free) connected to a Google Sheet. Share with 10 people.',cost:'Free',costType:'free'},
+  {id:91,cat:'builders',icon:'📨',name:'Newsletter Creator',desc:'Write and send regular email newsletters to a loyal subscriber base on a niche topic.',explore:'Start a free Substack newsletter. Write your first post. Share on WhatsApp and Instagram.',cost:'Free',costType:'free'},
+  {id:92,cat:'builders',icon:'🔗',name:'Affiliate Marketer',desc:'Earn commissions by recommending products through blogs, videos, and social media.',explore:'Join Amazon Associates. Write one product review blog post. Share it with your audience.',cost:'Free',costType:'free'},
+  {id:93,cat:'builders',icon:'📚',name:'Online Tutor',desc:'Teach academic subjects or skills 1-on-1 or to groups through video calls.',explore:'Create a free profile on Chegg or Vedantu. Offer one free session. Collect a review.',cost:'Free',costType:'free'},
+  {id:94,cat:'builders',icon:'🏪',name:'Franchise Owner',desc:'Buy and run a branch of an established brand (food, salon, education, etc.).',explore:'Research 3 franchise models under Rs 5 lakhs. Compare investment vs. returns.',cost:'Free',costType:'free'},
+  {id:95,cat:'builders',icon:'🛍️',name:'Reseller (Thrift / Vintage)',desc:'Buy underpriced items (clothes, electronics, furniture) and resell for profit.',explore:'Buy 5 items from a thrift market. Clean, photograph, and list on OLX or Instagram.',cost:'Rs 500',costType:'low'},
+  {id:96,cat:'builders',icon:'☁️',name:'SaaS Builder',desc:'Build and sell software-as-a-service products that solve specific business problems.',explore:'Identify one problem at work or school. Sketch a simple software solution on paper.',cost:'Free',costType:'free'},
+  {id:97,cat:'builders',icon:'🏢',name:'Coworking Space Owner',desc:'Create and manage shared workspaces for freelancers, startups, and remote workers.',explore:'Visit 3 coworking spaces. Interview owners. Write a mini business model for your area.',cost:'Free',costType:'free'},
+  {id:98,cat:'builders',icon:'📲',name:'Micro-Influencer',desc:'Build a loyal niche following on social media and partner with brands for promotions.',explore:'Pick a niche (books, food, fitness). Post daily for 30 days. Track follower growth.',cost:'Free',costType:'free'},
+  {id:99,cat:'builders',icon:'🌏',name:'Import/Export Trader',desc:'Buy products from one country and sell in another, handling logistics and customs.',explore:'Research one product on Alibaba. Compare wholesale vs Indian retail prices. Calculate margin.',cost:'Free',costType:'free'},
+  {id:100,cat:'builders',icon:'💡',name:'Social Enterprise Founder',desc:'Start a business that solves a social problem while generating sustainable revenue.',explore:'Identify one problem in your community. Write a one-page plan to solve it as a business.',cost:'Free',costType:'free'},
+];
+
+const FAQ_DATA = [
+  { q:'Who is this for?', a:'This is for students, fresh graduates, career changers, and anyone who feels like they\'re running out of options. If you\'ve ever thought "there must be more than this," — there is.' },
+  { q:'Do I need money to start exploring?', a:'More than 80 of the 100 careers listed here can be explored for completely free. The few that cost money start at Rs 100–500. The "I have no money" excuse doesn\'t apply here.' },
+  { q:'What if I like more than one career?', a:'That\'s the whole point of the 30-Day Explore Challenge. Pick your top 5 and spend a week on each. After 30 days, 1–2 will make you feel something. Follow that feeling.' },
+  { q:'How do I know if a career is right for me?', a:'You won\'t know by thinking about it. You\'ll know by trying it. Every career on this list has a "Try it this week" action. Do the action. Your gut will tell you the rest.' },
+  { q:'Can I really switch careers without quitting my job?', a:'Yes. The key is to start on weekends. Keep your day job while building skills and testing ideas for your new career. Only switch when the math makes sense.' },
+  { q:'Are these careers viable in India?', a:'Yes. All 100 careers have real practitioners in India earning money. Some are emerging and will be even bigger in 5 years. Getting in early is an advantage.' },
+];
+
+const QUIZ_DATA = [
+  {
+    q: 'On a free afternoon, you\'re most likely to…',
+    opts: [
+      { text: '🔨 Build or fix something with your hands', cats: ['makers'] },
+      { text: '💬 Hang out and talk to people', cats: ['connectors'] },
+      { text: '🌿 Go outside, explore nature', cats: ['explorers'] },
+      { text: '💻 Create something on your laptop', cats: ['screen'] },
+    ]
+  },
+  {
+    q: 'Your friends would describe you as…',
+    opts: [
+      { text: '🎯 The problem-solver / analyzer', cats: ['thinkers'] },
+      { text: '🎭 The entertainer / storyteller', cats: ['performers'] },
+      { text: '💚 The empathetic / caring one', cats: ['healers'] },
+      { text: '🚀 The hustler / idea person', cats: ['builders'] },
+    ]
+  },
+  {
+    q: 'Which environment feels most alive to you?',
+    opts: [
+      { text: '🏔️ Outdoors, open sky, nature', cats: ['explorers'] },
+      { text: '🖥️ At a screen, creating things', cats: ['screen'] },
+      { text: '🤝 Around people, always interacting', cats: ['connectors'] },
+      { text: '🏠 In your own space, making things', cats: ['makers'] },
+    ]
+  },
+  {
+    q: 'What motivates you most?',
+    opts: [
+      { text: '🧠 Solving complex problems', cats: ['thinkers'] },
+      { text: '❤️ Making a real difference in people\'s lives', cats: ['healers'] },
+      { text: '🎉 Making people feel something', cats: ['performers'] },
+      { text: '💰 Building something that earns', cats: ['builders'] },
+    ]
+  },
+  {
+    q: 'Your ideal work looks like…',
+    opts: [
+      { text: '🌍 In the field, moving around', cats: ['explorers'] },
+      { text: '🎨 Creating with your hands or voice', cats: ['makers','performers'] },
+      { text: '📊 Thinking, researching, analyzing', cats: ['thinkers'] },
+      { text: '📱 Online, from anywhere', cats: ['screen','builders'] },
+    ]
+  },
+];
+
+// ── RENDER ─────────────────────────────────────────────────────────────────────
+function getCatColor(catId) {
+  const c = CATEGORIES.find(c => c.id === catId);
+  return c ? c.color : '#4f8aff';
+}
+function getCatName(catId) {
+  const c = CATEGORIES.find(c => c.id === catId);
+  return c ? c.name : catId;
+}
+function getCatIcon(catId) {
+  const c = CATEGORIES.find(c => c.id === catId);
+  return c ? c.icon : '✦';
+}
+
+function renderCategoryCards() {
+  const grid = document.getElementById('catsGrid');
+  grid.innerHTML = CATEGORIES.map(cat => `
+    <div class="cat-card" style="--cat-color:${cat.color}" onclick="filterByCategory('${cat.id}')">
+      <span class="cat-icon">${cat.icon}</span>
+      <div class="cat-name" style="color:${cat.color}">${cat.name}</div>
+      <div class="cat-desc">${cat.desc}</div>
+      <span class="cat-count" style="background:${cat.color}22;color:${cat.color}">${cat.count} careers</span>
+    </div>
+  `).join('');
+}
+
+function renderFilters() {
+  const row = document.getElementById('filterRow');
+  row.innerHTML = `<button class="filter-btn active" data-cat="all" onclick="setFilter('all',this)">All (100)</button>` +
+    CATEGORIES.map(cat => `<button class="filter-btn" data-cat="${cat.id}" onclick="setFilter('${cat.id}',this)">${cat.icon} ${cat.name}</button>`).join('') +
+    `<button class="filter-btn" data-cat="free" onclick="setFilter('free',this)">💚 Free Only</button>`;
+}
+
+let currentFilter = 'all';
+function setFilter(cat, btn) {
+  currentFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  filterCareers();
+}
+
+function filterByCategory(catId) {
+  const btn = document.querySelector(`.filter-btn[data-cat="${catId}"]`);
+  if (btn) { setFilter(catId, btn); }
+  document.getElementById('browse').scrollIntoView({ behavior: 'smooth' });
+}
+
+function filterCareers() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  let filtered = CAREERS;
+  if (currentFilter !== 'all') {
+    if (currentFilter === 'free') filtered = filtered.filter(c => c.costType === 'free');
+    else filtered = filtered.filter(c => c.cat === currentFilter);
+  }
+  if (q) {
+    filtered = filtered.filter(c =>
+      c.name.toLowerCase().includes(q) ||
+      c.desc.toLowerCase().includes(q) ||
+      c.explore.toLowerCase().includes(q) ||
+      getCatName(c.cat).toLowerCase().includes(q)
+    );
+  }
+  document.getElementById('resultsCount').textContent = `${filtered.length} career${filtered.length !== 1 ? 's' : ''} found`;
+  renderCards(filtered);
+}
+
+function renderCards(careers) {
+  const grid = document.getElementById('careersGrid');
+  if (careers.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--muted)">No careers match your search. Try a different keyword.</div>`;
+    return;
+  }
+  grid.innerHTML = careers.map(c => {
+    const color = getCatColor(c.cat);
+    const costClass = c.costType === 'free' ? 'cost-free' : c.costType === 'low' ? 'cost-low' : 'cost-medium';
+    return `
+      <div class="career-card" style="--cat-color:${color}" onclick="openModal(${c.id})">
+        <div class="card-header">
+          <div class="card-icon">${c.icon}</div>
+          <span class="card-badge" style="background:${color}22;color:${color}">${getCatName(c.cat)}</span>
+        </div>
+        <div class="card-title">${c.name}</div>
+        <div class="card-desc">${c.desc}</div>
+        <div class="card-footer">
+          <span class="card-cost ${costClass}">${c.cost}</span>
+          <span class="card-explore">Try it this week →</span>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ── MODAL ──────────────────────────────────────────────────────────────────────
+function openModal(id) {
+  const c = CAREERS.find(x => x.id === id);
+  if (!c) return;
+  const color = getCatColor(c.cat);
+  const costClass = c.costType === 'free' ? 'cost-free' : c.costType === 'low' ? 'cost-low' : 'cost-medium';
+  document.getElementById('mIcon').innerHTML = c.icon;
+  document.getElementById('mIcon').style.background = color + '22';
+  document.getElementById('mBadge').textContent = getCatName(c.cat);
+  document.getElementById('mBadge').style.background = color + '22';
+  document.getElementById('mBadge').style.color = color;
+  document.getElementById('mTitle').textContent = c.name;
+  document.getElementById('mDesc').textContent = c.desc;
+  document.getElementById('mExplore').textContent = c.explore;
+  document.getElementById('mCost').innerHTML = `<span class="card-cost ${costClass}" style="font-size:0.9rem">${c.cost}</span><span style="color:var(--muted);font-size:0.82rem;font-weight:400">to start exploring</span>`;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalDirect(); });
+
+// ── QUIZ ───────────────────────────────────────────────────────────────────────
+let quizStep = 0;
+let quizScores = {};
+
+function renderQuiz() {
+  const progress = document.getElementById('quizProgress');
+  progress.innerHTML = QUIZ_DATA.map((_, i) => `<div class="quiz-dot ${i < quizStep ? 'done' : ''}"></div>`).join('');
+  const qEl = document.getElementById('quizQ');
+  const optsEl = document.getElementById('quizOpts');
+  const q = QUIZ_DATA[quizStep];
+  qEl.textContent = `Q${quizStep + 1}: ${q.q}`;
+  optsEl.innerHTML = q.opts.map((o, i) => `<button class="quiz-opt" onclick="answerQuiz(${i})">${o.text}</button>`).join('');
+}
+
+function answerQuiz(optIdx) {
+  const opt = QUIZ_DATA[quizStep].opts[optIdx];
+  opt.cats.forEach(cat => { quizScores[cat] = (quizScores[cat] || 0) + 1; });
+  quizStep++;
+  if (quizStep >= QUIZ_DATA.length) showQuizResult();
+  else renderQuiz();
+}
+
+function showQuizResult() {
+  document.getElementById('quizQuestions').style.display = 'none';
+  const result = document.getElementById('quizResult');
+  result.classList.add('show');
+  const sorted = Object.entries(quizScores).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  const cats = document.getElementById('resultCats');
+  cats.innerHTML = sorted.map(([catId]) => {
+    const cat = CATEGORIES.find(c => c.id === catId);
+    return cat ? `<div class="result-cat" style="background:${cat.color}22;color:${cat.color};border:1px solid ${cat.color}44" onclick="filterByCategory('${catId}')">${cat.icon} ${cat.name}</div>` : '';
+  }).join('');
+}
+
+function resetQuiz() {
+  quizStep = 0;
+  quizScores = {};
+  document.getElementById('quizQuestions').style.display = 'block';
+  document.getElementById('quizResult').classList.remove('show');
+  renderQuiz();
+}
+
+// ── FAQ ────────────────────────────────────────────────────────────────────────
+function renderFAQ() {
+  const list = document.getElementById('faqList');
+  list.innerHTML = FAQ_DATA.map((f, i) => `
+    <div class="faq-item" id="faq${i}">
+      <button class="faq-q" onclick="toggleFAQ(${i})">
+        ${f.q}
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">${f.a}</div>
+    </div>`).join('');
+}
+function toggleFAQ(i) {
+  const item = document.getElementById('faq' + i);
+  item.classList.toggle('open');
+}
+
+// ── SCROLL REVEAL ──────────────────────────────────────────────────────────────
+function initReveal() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+}
+
+function scrollTo(selector) {
+  document.querySelector(selector).scrollIntoView({ behavior: 'smooth' });
+}
+
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+// ── INIT ───────────────────────────────────────────────────────────────────────
+renderCategoryCards();
+renderFilters();
+filterCareers();
+renderFAQ();
+renderQuiz();
+setTimeout(initReveal, 100);
+</script>
+</body>
+</html>
